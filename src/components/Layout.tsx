@@ -118,7 +118,7 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-white/10 bg-black/30">
-        <div className="mx-auto max-w-5xl px-4 py-8">
+        <div className="mx-auto max-w-5xl px-4 py-[27px]">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <div className="text-lg font-black">落日坞 LUORI</div>
