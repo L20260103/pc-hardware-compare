@@ -30,8 +30,7 @@ export function Home() {
     <div className="space-y-16">
       <section className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
         <Reveal>
-          <p className="kicker">Sydney · Jack · 不卖货，只比价</p>
-          <h1 className="mt-4 text-4xl font-black leading-[1.08] sm:text-6xl">
+          <h1 className="text-4xl font-black leading-[1.08] sm:text-6xl">
             <span className="grad-text">同一件硬件</span>
             <br />
             五家店，一个最低价。
