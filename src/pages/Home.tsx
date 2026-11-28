@@ -20,7 +20,9 @@ export function Home() {
   const drops = featuredDrops(3)
   const showcase = BUILDS[0]
   const parts = showcase.partIds.map((id) => getProduct(id)).filter((item) => item != null)
-  const total = parts.reduce((sum, part) => sum + (lowestOffer(part)?.price ?? 0), 0)
+  const priced = parts.map((part) => lowestOffer(part)?.price ?? null)
+  const unverified = priced.filter((price) => price == null).length
+  const total = priced.reduce<number>((sum, price) => sum + (price ?? 0), 0)
   const fps = estimateFps({ cpu: showcase.cpu, gpu: showcase.gpu, resolution: '1440p', preset: 'high' })
   const cyber = fps.find((row) => row.game.id === 'cyberpunk')
   const spotlight = ['gpu', 'cpu', 'ram', 'ssd'] as const
@@ -95,6 +97,7 @@ export function Home() {
             全部商品
           </Link>
         </div>
+        {drops.length === 0 && <p className="text-sm text-mist">还没有核对过的降价历史。</p>}
         <div className="grid gap-4 md:grid-cols-3">
           {drops.map((row, index) => {
             const offer = lowestOffer(row.product)
@@ -111,7 +114,7 @@ export function Home() {
                     <div className="font-mono text-2xl">{offer ? aud(offer.price) : '缺货'}</div>
                     <div className="text-right text-xs text-mist">
                       <div>{offer ? storeById(offer.store).name : ''}</div>
-                      <div>均价 {aud(row.average)}</div>
+                      <div>均价 {row.average == null ? '未记录' : aud(row.average)}</div>
                     </div>
                   </div>
                 </Link>
@@ -168,15 +171,16 @@ export function Home() {
             {parts.map((part) => (
               <li key={part.id} className="flex justify-between gap-4 border-b border-white/5 py-1.5">
                 <span>{part.name}</span>
-                <span className="shrink-0 font-mono text-mist">{aud(lowestOffer(part)?.price ?? 0)}</span>
+                <span className="shrink-0 font-mono text-mist">{lowestOffer(part) ? aud(lowestOffer(part)!.price) : '未核实'}</span>
               </li>
             ))}
           </ul>
         </div>
         <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-black/30 p-5">
           <div>
-            <div className="text-sm text-mist">五店最低凑齐</div>
+            <div className="text-sm text-mist">已核实现货合计</div>
             <div className="mt-1 font-mono text-4xl">{aud(total)}</div>
+            {unverified > 0 && <p className="mt-1 text-xs text-mist">{unverified} 件价格未核实，不计入</p>}
             <div className="mt-4 grid grid-cols-3 gap-2 text-sm">
               <Stat label="CPU" value={`${showcase.temps.cpu}°C`} />
               <Stat label="GPU" value={`${showcase.temps.gpu}°C`} />

@@ -36,7 +36,7 @@ export function PriceChart({ productId, hidden }: { productId: string; hidden: S
     label: shortDate(point.date),
   }))
   const visible = STORES.filter((store) => !hidden.includes(store.id))
-  const prices = data.flatMap((point) => visible.map((store) => point[store.id]))
+  const prices = data.flatMap((point) => visible.map((store) => point[store.id])).filter((price): price is number => price != null)
   const low = prices.length ? Math.min(...prices) : 0
   const high = prices.length ? Math.max(...prices) : 100
   const pad = Math.max(8, Math.round((high - low) * 0.18))

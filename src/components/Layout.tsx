@@ -58,9 +58,10 @@ export function Layout() {
         <div className="border-b border-white/5 bg-black/40 text-xs text-mist">
           <div className="marquee py-2">
             <div className="marquee-track px-6">
+              {ticker.length === 0 && <span className="whitespace-nowrap">标价于 2026-11-28 对照零售商页面，打开网站时不会重新抓取</span>}
               {ticker.map((row, index) => {
                 const offer = row.product.offers
-                  .filter((item) => item.stock !== 'out')
+                  .filter((item): item is typeof item & { price: number } => item.price != null && item.stock !== 'out' && item.stock !== 'unknown')
                   .sort((a, b) => a.price - b.price)[0]
                 return (
                   <span key={`${row.product.id}-${index}`} className="inline-flex items-center gap-2 whitespace-nowrap">

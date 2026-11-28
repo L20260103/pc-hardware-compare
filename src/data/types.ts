@@ -2,11 +2,11 @@ export type Category = 'gpu' | 'cpu' | 'ram' | 'ssd' | 'board' | 'cooler' | 'psu
 
 export type StoreId = 'pccg' | 'scorptec' | 'mwave' | 'umart' | 'jbhifi'
 
-export type Stock = 'in' | 'low' | 'out'
+export type Stock = 'in' | 'low' | 'out' | 'unknown'
 
 export interface Offer {
   store: StoreId
-  price: number
+  price: number | null
   stock: Stock
 }
 
@@ -23,11 +23,11 @@ export interface Product {
 
 export interface HistoryPoint {
   date: string
-  pccg: number
-  scorptec: number
-  mwave: number
-  umart: number
-  jbhifi: number
+  pccg: number | null
+  scorptec: number | null
+  mwave: number | null
+  umart: number | null
+  jbhifi: number | null
 }
 
 export interface PriceAlert {

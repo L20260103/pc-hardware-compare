@@ -24,13 +24,13 @@ export function Trends() {
   const stats = priceStats(product)
   const series = historyFor(product.id)
   const spread = useMemo(() => {
-    const live = product.offers.filter((offer) => offer.stock !== 'out')
+    const live = product.offers.filter((offer): offer is typeof offer & { price: number } => offer.price != null && offer.stock !== 'out' && offer.stock !== 'unknown')
     if (live.length < 2) return 0
     const prices = live.map((offer) => offer.price)
     return Math.max(...prices) - Math.min(...prices)
   }, [product])
 
-  const touched = stats.current != null && stats.current <= stats.allTimeLow
+  const touched = stats.current != null && stats.allTimeLow != null && stats.current <= stats.allTimeLow
 
   function toggle(store: StoreId) {
     setHidden((current) => (current.includes(store) ? current.filter((item) => item !== store) : [...current, store]))
@@ -77,14 +77,14 @@ export function Trends() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="当前最低" value={stats.current != null ? aud(stats.current) : '缺货'} hint={touched ? '触及历史最低' : '现货最低价'} />
-        <Stat label="历史最低" value={aud(stats.allTimeLow)} hint="追踪区间内" />
-        <Stat label="90 日均价" value={aud(stats.average)} hint={`${series.length} 天 · 五店`} />
+        <Stat label="历史最低" value={stats.allTimeLow == null ? '未记录' : aud(stats.allTimeLow)} hint={series.length ? '已核对区间' : '没有核对过的历史'} />
+        <Stat label="90 日均价" value={stats.average == null ? '未记录' : aud(stats.average)} hint={series.length ? `${series.length} 天` : '没有核对过的历史'} />
         <Stat label="店间价差" value={aud(spread)} hint="现货最高减最低" />
       </div>
 
       <section className="tile-flat p-4 sm:p-5">
         <PriceChart productId={product.id} hidden={hidden} />
-        <p className="mt-2 text-xs text-mist">最后一天对齐当前标价。</p>
+        <p className="mt-2 text-xs text-mist">{series.length ? '曲线使用已核对的标价。' : '没有核对过的历史价格，所以这里不画曲线。'}</p>
       </section>
     </div>
   )

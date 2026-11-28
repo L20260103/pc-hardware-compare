@@ -19,7 +19,7 @@ export function ProductDetail() {
   const stats = priceStats(product)
   const best = lowestOffer(product)
   const related = PRODUCTS.filter((item) => item.category === product.category && item.id !== product.id).slice(0, 3)
-  const atLow = best != null && best.price <= stats.allTimeLow
+  const atLow = best != null && stats.allTimeLow != null && best.price <= stats.allTimeLow
 
   function toggle(store: StoreId) {
     setHidden((current) => (current.includes(store) ? current.filter((item) => item !== store) : [...current, store]))
@@ -50,12 +50,12 @@ export function ProductDetail() {
           <div className="text-sm text-mist">当前最低现货</div>
           <div className="grad-text mt-1 font-mono text-4xl font-bold">{best ? aud(best.price) : '缺货'}</div>
           <p className="mt-2 text-sm text-mist">
-            {best ? `${storeById(best.store).full} · ${STOCK_LABEL[best.stock]}` : '五家都没有现货'}
+            {best ? `${storeById(best.store).full} · ${STOCK_LABEL[best.stock]}` : '没有已核实的现货'}
             {atLow ? ' · 触及追踪期最低' : ''}
           </p>
           <div className="mt-4 grid grid-cols-3 gap-2 text-sm">
-            <Mini label="90 日均价" value={aud(stats.average)} />
-            <Mini label="历史最低" value={aud(stats.allTimeLow)} />
+            <Mini label="90 日均价" value={stats.average == null ? '未记录' : aud(stats.average)} />
+            <Mini label="历史最低" value={stats.allTimeLow == null ? '未记录' : aud(stats.allTimeLow)} />
             <Mini label="相对均价" value={stats.drop > 0 ? `-${stats.drop}%` : '持平'} />
           </div>
           <Link to={`/alerts?product=${product.id}`} className="btn-primary mt-5 w-full">
@@ -67,7 +67,7 @@ export function ProductDetail() {
       <section className="tile-flat overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4">
           <h2 className="text-lg font-black">五店报价</h2>
-          <span className="text-xs text-mist">最低现货已高亮</span>
+          <span className="text-xs text-mist">已核实现货会高亮 · 核对日 2026-11-28 · 不是实时抓取</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -83,8 +83,8 @@ export function ProductDetail() {
             <tbody>
               {STORES.map((store) => {
                 const offer = product.offers.find((item) => item.store === store.id)
-                const isLow = Boolean(best && offer && offer.stock !== 'out' && offer.price === best.price && offer.store === best.store)
-                const gap = best && offer && offer.stock !== 'out' ? offer.price - best.price : null
+                const isLow = Boolean(best && offer && offer.price != null && offer.stock !== 'out' && offer.stock !== 'unknown' && offer.price === best.price && offer.store === best.store)
+                const gap = best && offer && offer.price != null && offer.stock !== 'out' && offer.stock !== 'unknown' ? offer.price - best.price : null
                 return (
                   <tr key={store.id} className={isLow ? 'row-low' : 'border-b border-white/5'}>
                     <td className="px-5 py-4">
@@ -93,9 +93,9 @@ export function ProductDetail() {
                       </div>
                       <div className="text-xs text-mist">{store.full}</div>
                     </td>
-                    <td className="px-3 py-4 font-mono text-lg">{offer ? aud(offer.price) : '—'}</td>
+                    <td className="px-3 py-4 font-mono text-lg">{offer?.price != null ? aud(offer.price) : '价格未核实'}</td>
                     <td className="px-3 py-4">
-                      <span className={offer?.stock === 'out' ? 'text-mist' : offer?.stock === 'low' ? 'text-ember' : 'text-aqua'}>
+                      <span className={offer?.stock === 'out' || offer?.stock === 'unknown' ? 'text-mist' : offer?.stock === 'low' ? 'text-ember' : 'text-aqua'}>
                         {offer ? STOCK_LABEL[offer.stock] : '—'}
                       </span>
                     </td>
@@ -117,7 +117,9 @@ export function ProductDetail() {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-black">90 天价格</h2>
-            <p className="text-sm text-mist">历史最低 {aud(stats.allTimeLow)} · 均价 {aud(stats.average)}</p>
+            <p className="text-sm text-mist">
+              历史最低 {stats.allTimeLow == null ? '未记录' : aud(stats.allTimeLow)} · 均价 {stats.average == null ? '未记录' : aud(stats.average)}
+            </p>
           </div>
           <Link to={`/trends/${product.id}`} className="btn-tiny">
             打开走势页
