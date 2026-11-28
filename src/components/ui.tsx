@@ -5,7 +5,7 @@ import type { Category } from '../data/types'
 
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = title === '首页' ? '落日坞 LUORI · 澳洲硬件比价' : `${title} · 落日坞`
+    document.title = title === '首页' ? '落日坞 LUORI · 澳洲硬件比价' : `${title} · 落日坞 LUORI`
   }, [title])
 }
 

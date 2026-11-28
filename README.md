@@ -4,7 +4,7 @@
 
 价格、库存、九十天走势、帧数和改枪码都是浏览器里的模拟数据，页脚标有 **演示数据 / demo data**。
 
-线上地址：<https://l20260103.github.io/pc-hardware-compare/>
+站点域名是 <https://luori.com.au/>。GitHub Pages 仍从 <https://l20260103.github.io/pc-hardware-compare/> 提供页面，仓库里没有配置自定义域名。
 
 ## 页面
 
