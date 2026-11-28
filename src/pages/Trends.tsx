@@ -43,7 +43,7 @@ export function Trends() {
           <p className="kicker">90-day trend</p>
           <h1 className="mt-2 text-3xl font-black sm:text-4xl">每家店一条线</h1>
           <p className="mt-2 max-w-2xl text-mist">
-            追踪区间 {formatDate(TRACKED_FROM)} 至 {formatDate(TRACKED_TO)}。均价是五店所有采样的平均，历史最低是这段演示曲线里出现过的最低标价。
+            追踪区间 {formatDate(TRACKED_FROM)} 至 {formatDate(TRACKED_TO)}。均价是这段区间里五店标价的平均，历史最低是其中出现过的最低标价。
           </p>
         </div>
         <Link to={`/compare/${product.id}`} className="btn-ghost">
@@ -77,14 +77,14 @@ export function Trends() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="当前最低" value={stats.current != null ? aud(stats.current) : '缺货'} hint={touched ? '触及历史最低' : '现货最低价'} />
-        <Stat label="历史最低" value={aud(stats.allTimeLow)} hint="演示追踪区间" />
+        <Stat label="历史最低" value={aud(stats.allTimeLow)} hint="追踪区间内" />
         <Stat label="90 日均价" value={aud(stats.average)} hint={`${series.length} 天 · 五店`} />
         <Stat label="店间价差" value={aud(spread)} hint="现货最高减最低" />
       </div>
 
       <section className="tile-flat p-4 sm:p-5">
         <PriceChart productId={product.id} hidden={hidden} />
-        <p className="mt-2 text-xs text-mist">曲线为演示数据 / demo data，最后一天对齐当前标价。</p>
+        <p className="mt-2 text-xs text-mist">最后一天对齐当前标价。</p>
       </section>
     </div>
   )

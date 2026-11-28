@@ -11,7 +11,6 @@ const NAV = [
   { to: '/alerts', label: '提醒', end: false },
   { to: '/fps', label: '帧数', end: false },
   { to: '/builds', label: '装机', end: false },
-  { to: '/codes', label: '改枪码', end: false },
 ]
 
 function Logo() {
@@ -118,33 +117,25 @@ export function Layout() {
       </main>
 
       <footer className="border-t border-white/10 bg-black/30">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <div className="text-lg font-black">落日坞 LUORI</div>
-            <p className="mt-1 font-mono text-sm text-aqua">luori.com.au</p>
-            <p className="mt-2 max-w-md text-sm leading-6 text-mist">
-              Jack 在悉尼做的演示站。比价、走势、降价提醒、帧数估算、装机和烽火改枪码都在前端里，没有购物车，也没有结账。
-            </p>
-            <p className="mt-4 text-sm font-bold text-white">演示数据 / demo data</p>
-          </div>
-          <div>
-            <div className="kicker">页面</div>
-            <ul className="mt-3 space-y-2 text-sm text-mist">
+        <div className="mx-auto max-w-6xl px-4 py-10">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="text-lg font-black">落日坞 LUORI</div>
+              <p className="mt-1 font-mono text-sm text-aqua">luori.com.au</p>
+              <p className="mt-2 max-w-md text-sm leading-6 text-mist">澳洲 PC 硬件比价，把五家零售商的现货价格放在一起。</p>
+            </div>
+            <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist" aria-label="页脚导航">
               {NAV.slice(1).map((item) => (
-                <li key={item.to}>
-                  <NavLink to={item.to} className="hover:text-white">
-                    {item.label}
-                  </NavLink>
-                </li>
+                <NavLink key={item.to} to={item.to} className="hover:text-white">
+                  {item.label}
+                </NavLink>
               ))}
-            </ul>
+            </nav>
           </div>
-          <div>
-            <div className="kicker">说明</div>
-            <p className="mt-3 text-sm leading-6 text-mist">
-              价格、库存、帧数和改枪码都是模拟。前往店铺会打开零售商自己的搜索页。落日坞与 PC Case Gear、Scorptec、Mwave、Umart、JB Hi-Fi 以及各游戏厂商没有隶属关系。
-            </p>
-          </div>
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-mist">
+            价格来自零售商，可能变动。落日坞与 PC Case Gear、Scorptec、Mwave、Umart、JB Hi-Fi 没有隶属关系。
+          </p>
+          <p className="mt-4 text-sm text-mist">© 2026 落日坞 LUORI</p>
         </div>
       </footer>
     </div>

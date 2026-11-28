@@ -110,7 +110,7 @@ export function Fps() {
           )
         })}
       </div>
-      <p className="text-xs text-mist">青色 ≥144，橙色 ≥60，粉色低于 60。演示数据 / demo data。</p>
+      <p className="text-xs text-mist">青色 ≥144，橙色 ≥60，粉色低于 60。</p>
     </div>
   )
 }

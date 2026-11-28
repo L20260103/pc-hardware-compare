@@ -59,7 +59,7 @@ export function Alerts() {
       createdAt: new Date().toISOString().slice(0, 10),
     })
     persist(next)
-    setMessage('已记在这台浏览器里。演示环境不会发信。')
+    setMessage('已保存在这台浏览器里。')
   }
 
   function removeAlert(id: string) {
@@ -94,7 +94,7 @@ export function Alerts() {
         <p className="kicker">Alerts</p>
         <h1 className="mt-2 text-3xl font-black sm:text-4xl">降到这个数，就提醒我</h1>
         <p className="mt-2 max-w-2xl text-mist">
-          目标价和邮箱只写进 localStorage。换一台电脑就没了，我们也没有服务器去寄信。到价与否，用当前演示最低价当场判断。
+          目标价和邮箱保存在这台浏览器里。换一台电脑需要重新填写。是否到达，按当前最低价判断。
         </p>
       </header>
 
@@ -165,7 +165,7 @@ export function Alerts() {
       <form className="tile p-5" onSubmit={saveDigestForm}>
         <p className="kicker">Digest</p>
         <h2 className="mt-1 text-2xl font-black">品类降价周报</h2>
-        <p className="mt-2 max-w-2xl text-sm text-mist">勾选想看的品类。同样只存在这台浏览器，用来演示订阅，不会群发。</p>
+        <p className="mt-2 max-w-2xl text-sm text-mist">勾选想看的品类。选择保存在这台浏览器里。</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {CATEGORIES.map((category) => (
             <button key={category.id} type="button" className="chip" data-on={picked.includes(category.id)} onClick={() => toggleCategory(category.id)}>

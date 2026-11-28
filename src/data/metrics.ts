@@ -13,9 +13,9 @@ export interface PriceStats {
 
 export function priceStats(product: Product): PriceStats {
   const series = historyFor(product.id)
-  const samples = series.flatMap((point) => STORE_IDS.map((store) => point[store]))
-  const average = Math.round(samples.reduce((sum, price) => sum + price, 0) / samples.length)
-  const allTimeLow = Math.min(...samples)
+  const prices = series.flatMap((point) => STORE_IDS.map((store) => point[store]))
+  const average = Math.round(prices.reduce((sum, price) => sum + price, 0) / prices.length)
+  const allTimeLow = Math.min(...prices)
   const current = lowestPrice(product)
   const drop = current == null ? 0 : Math.max(0, Math.round((1 - current / average) * 1000) / 10)
   return { product, current, average, allTimeLow, drop }

@@ -15,10 +15,6 @@ export function audShort(value: number) {
   return `$${Math.round(value)}`
 }
 
-export function coins(value: number) {
-  return new Intl.NumberFormat('zh-CN').format(value)
-}
-
 export function formatDate(iso: string) {
   const [year, month, day] = iso.split('-').map(Number)
   return `${year}年${month}月${day}日`
@@ -30,5 +26,6 @@ export function shortDate(iso: string) {
 }
 
 export function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+  const match = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.exec(value.trim())
+  return match !== null
 }

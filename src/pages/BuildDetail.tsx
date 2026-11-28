@@ -60,7 +60,7 @@ export function BuildDetail() {
               <div className="font-mono text-2xl">{build.temps.gpu}°C</div>
             </div>
           </div>
-          <p className="mt-3 text-xs text-mist">{build.temps.note} · 演示读数</p>
+          <p className="mt-3 text-xs text-mist">{build.temps.note}</p>
         </div>
       </header>
 
@@ -158,7 +158,7 @@ export function BuildDetail() {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-mist">估算值，不是实测。演示数据 / demo data。</p>
+        <p className="mt-3 text-xs text-mist">估算值，不是实测。</p>
       </section>
     </div>
   )
