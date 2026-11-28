@@ -4,7 +4,7 @@
 
 价格、库存、九十天走势、帧数和改枪码都是浏览器里的模拟数据，页脚标有 **演示数据 / demo data**。
 
-站点域名是 <https://luori.com.au/>。GitHub Pages 仍从 <https://l20260103.github.io/pc-hardware-compare/> 提供页面，仓库里没有配置自定义域名。
+线上地址：<https://luori.com.au/>
 
 ## 页面
 
@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-开发地址是 `http://localhost:5173/pc-hardware-compare/`。路由用 hash，所以深链在 GitHub Pages 上不用额外的 404 重写。
+开发地址是 `http://localhost:5173/`。路由用 hash，所以深链不用额外的 404 重写。
 
 ```bash
 npm run build
