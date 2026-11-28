@@ -45,8 +45,9 @@ export function categoryById(id: Category) {
   return CATEGORIES.find((category) => category.id === id) ?? CATEGORIES[0]
 }
 
-export const STOCK_LABEL: Record<'in' | 'low' | 'out', string> = {
+export const STOCK_LABEL: Record<'in' | 'low' | 'out' | 'unknown', string> = {
   in: '现货',
   low: '库存紧张',
   out: '缺货',
+  unknown: '未核实',
 }

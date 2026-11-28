@@ -115,10 +115,11 @@ export function BuildDetail() {
                   <td className="px-5 py-3">{part.name}</td>
                   {STORES.map((store) => {
                     const offer = part.offers.find((item) => item.store === store.id)
-                    const out = !offer || offer.stock === 'out'
+                    const missing = !offer || offer.price == null || offer.stock === 'unknown'
+                    const out = offer?.stock === 'out'
                     return (
-                      <td key={store.id} className={`px-3 py-3 font-mono ${out ? 'text-mist' : ''}`}>
-                        {offer ? aud(offer.price) : '—'}
+                      <td key={store.id} className={`px-3 py-3 font-mono ${missing || out ? 'text-mist' : ''}`}>
+                        {offer?.price != null ? aud(offer.price) : '未核实'}
                         {out ? ' 缺' : offer?.stock === 'low' ? ' 紧' : ''}
                       </td>
                     )
@@ -132,7 +133,7 @@ export function BuildDetail() {
                   let missing = 0
                   for (const part of parts) {
                     const offer = part.offers.find((item) => item.store === store.id)
-                    if (!offer || offer.stock === 'out') missing += 1
+                    if (!offer || offer.price == null || offer.stock === 'out' || offer.stock === 'unknown') missing += 1
                     else sum += offer.price
                   }
                   return (

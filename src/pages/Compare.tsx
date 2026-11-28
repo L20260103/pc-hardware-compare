@@ -99,7 +99,7 @@ export function Compare() {
               let missing = 0
               for (const part of buildParts) {
                 const offer = part.offers.find((item) => item.store === store.id)
-                if (!offer || offer.stock === 'out') missing += 1
+                if (!offer || offer.price == null || offer.stock === 'out' || offer.stock === 'unknown') missing += 1
                 else sum += offer.price
               }
               return (
@@ -108,7 +108,7 @@ export function Compare() {
                     {store.name}
                   </div>
                   <div className="mt-1 font-mono text-lg">{missing ? '未凑齐' : aud(sum)}</div>
-                  <div className="text-xs text-mist">{missing ? `缺 ${missing} 件 · 有货 ${aud(sum)}` : '八件都有货'}</div>
+                  <div className="text-xs text-mist">{missing ? `未计入 ${missing} 件 · 已核实 ${aud(sum)}` : '八件都有货'}</div>
                 </div>
               )
             })}
@@ -164,7 +164,7 @@ export function Compare() {
         </div>
       )}
 
-      <p className="text-sm text-mist">{rows.length} 件</p>
+      <p className="text-sm text-mist">{rows.length} 件 · 标价对照零售商页面，核对日 2026-11-28，打开页面时不会重新抓取</p>
 
       {rows.length === 0 ? (
         <Empty title="没有对上的商品" text="放宽价格区间，或把品牌改回全部。" />

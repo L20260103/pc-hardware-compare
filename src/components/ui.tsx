@@ -18,7 +18,7 @@ export function Reveal({ children, className = '', delay = 0 }: { children: Reac
 }
 
 export function Spark({ productId }: { productId: string }) {
-  const values = seriesLows(historyFor(productId))
+  const values = seriesLows(historyFor(productId)).filter((value): value is number => value != null)
   if (values.length < 2) return null
   const min = Math.min(...values)
   const max = Math.max(...values)
