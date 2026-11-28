@@ -112,17 +112,19 @@ export function Layout() {
         </div>
       </header>
 
-      <main id="content" className="page-in mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-3 sm:pt-10">
+      <main id="content" className="page-in mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-6 sm:pt-10 sm:pb-8">
         <Outlet />
       </main>
 
       <footer className="border-t border-white/10 bg-black/30">
-        <div className="mx-auto flex max-w-4xl flex-col gap-0.5 px-4 py-1.5 text-xs leading-4 text-mist">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-            <span className="font-bold text-white">落日坞 LUORI</span>
-            <span className="font-mono text-aqua">luori.com.au</span>
-            <span>澳洲 PC 硬件比价，把五家零售商的现货价格放在一起。</span>
-            <nav className="flex flex-wrap gap-x-3" aria-label="页脚导航">
+        <div className="mx-auto max-w-5xl px-4 py-8">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="text-lg font-black">落日坞 LUORI</div>
+              <p className="mt-1 font-mono text-sm text-aqua">luori.com.au</p>
+              <p className="mt-1.5 max-w-md text-sm leading-6 text-mist">澳洲 PC 硬件比价，把五家零售商的现货价格放在一起。</p>
+            </div>
+            <nav className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-mist" aria-label="页脚导航">
               {NAV.slice(1).map((item) => (
                 <NavLink key={item.to} to={item.to} className="hover:text-white">
                   {item.label}
@@ -130,10 +132,10 @@ export function Layout() {
               ))}
             </nav>
           </div>
-          <p className="flex flex-wrap gap-x-3 gap-y-0.5">
-            <span>价格来自零售商，可能变动。落日坞与 PC Case Gear、Scorptec、Mwave、Umart、JB Hi-Fi 没有隶属关系。</span>
-            <span>© 2026 落日坞 LUORI</span>
+          <p className="mt-6 max-w-3xl text-sm leading-6 text-mist">
+            价格来自零售商，可能变动。落日坞与 PC Case Gear、Scorptec、Mwave、Umart、JB Hi-Fi 没有隶属关系。
           </p>
+          <p className="mt-3 text-sm text-mist">© 2026 落日坞 LUORI</p>
         </div>
       </footer>
     </div>
