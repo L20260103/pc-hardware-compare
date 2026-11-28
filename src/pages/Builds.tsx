@@ -32,7 +32,7 @@ export function Builds() {
       <header>
         <p className="kicker">Build gallery</p>
         <h1 className="mt-2 text-3xl font-black sm:text-4xl">别人的机箱，你的比价</h1>
-        <p className="mt-2 max-w-2xl text-mist">每台配置都标了零件、按五店最低价加总的澳元、1440p 高画质估算帧数和演示温度。喜欢只记在这台浏览器。</p>
+        <p className="mt-2 max-w-2xl text-mist">每台配置都标了零件、按五店最低价加总的澳元、1440p 高画质估算帧数和温度。喜欢记在这台浏览器。</p>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
         {BUILDS.map((build) => {
@@ -72,7 +72,7 @@ export function Builds() {
           )
         })}
       </div>
-      <p className="text-xs text-mist">总价为各零件当前最低现货之和。帧数与温度为演示数据 / demo data。</p>
+      <p className="text-xs text-mist">总价为各零件当前最低现货之和。帧数为 1440p 高画质估算。</p>
     </div>
   )
 }

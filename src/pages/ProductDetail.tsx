@@ -14,7 +14,7 @@ export function ProductDetail() {
   useTitle(product?.name ?? '商品')
   const [hidden, setHidden] = useState<StoreId[]>([])
 
-  if (!product) return <Empty title="没找到这件商品" text="它不在演示目录里。" />
+  if (!product) return <Empty title="没找到这件商品" text="目录里没有这件商品。" />
 
   const stats = priceStats(product)
   const best = lowestOffer(product)
@@ -67,7 +67,7 @@ export function ProductDetail() {
       <section className="tile-flat overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4">
           <h2 className="text-lg font-black">五店报价</h2>
-          <span className="text-xs text-mist">最低现货已高亮 · 演示数据 / demo data</span>
+          <span className="text-xs text-mist">最低现货已高亮</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">

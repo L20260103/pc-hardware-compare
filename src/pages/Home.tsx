@@ -13,7 +13,6 @@ const MODULES = [
   { to: '/alerts', en: 'ALERTS', zh: '降价提醒', text: '写下目标价和邮箱。到价会在这台浏览器里亮起来。' },
   { to: '/fps', en: 'FPS', zh: '帧数查询', text: 'CPU、显卡、分辨率、画质，估算八款游戏能跑多少帧。' },
   { to: '/builds', en: 'BUILDS', zh: '装机分享', text: '零件、总价、温度和帧数。顺手把整机再比一次价。' },
-  { to: '/codes', en: 'CODES', zh: '烽火改枪码', text: '三角洲行动的演示码，一键复制。其他游戏先留着位子。' },
 ]
 
 export function Home() {
@@ -148,7 +147,7 @@ export function Home() {
 
       <section>
         <p className="kicker">Modules</p>
-        <h2 className="mt-1 text-2xl font-black sm:text-3xl">六个入口</h2>
+        <h2 className="mt-1 text-2xl font-black sm:text-3xl">五个入口</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((item) => (
             <Link key={item.to} to={item.to} className="tile p-5">
@@ -183,7 +182,7 @@ export function Home() {
               <Stat label="GPU" value={`${showcase.temps.gpu}°C`} />
               <Stat label="赛博朋克" value={cyber ? `${cyber.avg}` : '—'} />
             </div>
-            <p className="mt-3 text-xs text-mist">帧数为 1440p 高画质估算，温度是演示读数。</p>
+            <p className="mt-3 text-xs text-mist">帧数为 1440p 高画质估算，温度为负载读数。</p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to={`/builds/${showcase.id}`} className="btn-primary">
@@ -199,7 +198,7 @@ export function Home() {
       <section className="tile-flat flex flex-col items-start justify-between gap-4 px-6 py-6 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-xl font-black">品类降价周报</h2>
-          <p className="mt-1 text-sm text-mist">订阅记在本地。演示站不会真的把信寄出去。</p>
+          <p className="mt-1 text-sm text-mist">订阅保存在这台浏览器里。</p>
         </div>
         <Link to="/alerts" className="btn-primary">
           去设定提醒

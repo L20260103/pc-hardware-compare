@@ -164,7 +164,7 @@ export function Compare() {
         </div>
       )}
 
-      <p className="text-sm text-mist">{rows.length} 件 · 价格为演示数据 / demo data</p>
+      <p className="text-sm text-mist">{rows.length} 件</p>
 
       {rows.length === 0 ? (
         <Empty title="没有对上的商品" text="放宽价格区间，或把品牌改回全部。" />
