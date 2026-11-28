@@ -32,7 +32,7 @@ function Logo() {
       </svg>
       <span className="leading-tight">
         <span className="block text-base font-black tracking-wide">落日坞</span>
-        <span className="block font-display text-[10px] font-bold tracking-[0.22em] text-mist">LUORI DOCK</span>
+        <span className="block font-display text-[10px] font-bold tracking-[0.22em] text-mist">LUORI</span>
       </span>
     </NavLink>
   )
@@ -120,7 +120,8 @@ export function Layout() {
       <footer className="border-t border-white/10 bg-black/30">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="text-lg font-black">落日坞</div>
+            <div className="text-lg font-black">落日坞 LUORI</div>
+            <p className="mt-1 font-mono text-sm text-aqua">luori.com.au</p>
             <p className="mt-2 max-w-md text-sm leading-6 text-mist">
               Jack 在悉尼做的演示站。比价、走势、降价提醒、帧数估算、装机和烽火改枪码都在前端里，没有购物车，也没有结账。
             </p>
